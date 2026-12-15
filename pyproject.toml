@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "loglize"
+dynamic = ["version"]
+description = "Loglize SDK for Python: errors, tracing, logs, metrics and cron monitors."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [{ name = "Qoolize LTD", email = "tech@qoolize.com" }]
+keywords = ["loglize", "error-tracking", "monitoring", "tracing", "logging", "apm", "observability"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Framework :: Django",
+  "Framework :: Flask",
+  "Framework :: FastAPI",
+  "Topic :: Software Development :: Debuggers",
+  "Topic :: System :: Monitoring",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.urls]
+Homepage = "https://loglize.qonnecthub.com"
+Source = "https://github.com/qoolize-tech/loglize-python"
+Issues = "https://github.com/qoolize-tech/loglize-python/issues"
+
+[tool.hatch.version]
+path = "src/loglize/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/loglize"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

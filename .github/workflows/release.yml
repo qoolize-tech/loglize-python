@@ -1,0 +1,44 @@
+name: release
+# Publishes the `loglize` package to PyPI when a GitHub release v<version> is published
+# (Releases -> Draft a new release -> tag v0.1.0 on main). The tag must match src/loglize/_version.py.
+# PyPI trusted publishing (OIDC): no token; PyPI trusts this repository, this workflow and the `pypi` environment.
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  build:
+    if: startsWith(github.event.release.tag_name, 'v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Version matches the tag
+        run: |
+          v=$(python -c "exec(open('src/loglize/_version.py').read()); print(VERSION)")
+          [ "$v" = "${GITHUB_REF_NAME#v}" ] || { echo "::error::_version.py is $v, tag is $GITHUB_REF_NAME"; exit 1; }
+      - run: pip install -e ".[test]" && python -m pytest -q
+      - run: pip install build twine && python -m build && twine check --strict dist/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/loglize/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
