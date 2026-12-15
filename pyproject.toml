@@ -9,7 +9,7 @@ description = "Loglize SDK for Python: errors, tracing, logs, metrics and cron m
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 authors = [{ name = "Qoolize LTD", email = "tech@qoolize.com" }]
 keywords = ["loglize", "error-tracking", "monitoring", "tracing", "logging", "apm", "observability"]
 classifiers = [

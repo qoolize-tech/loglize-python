@@ -19,7 +19,7 @@ loglize.init(
 )
 ```
 
-Python 3.9 or newer. No dependencies.
+Python 3.10 or newer. No dependencies.
 
 ## Errors
 
